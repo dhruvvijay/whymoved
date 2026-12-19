@@ -1,0 +1,22 @@
+# Render blueprint for a free DEMO deployment. The keys were checked against Render's Blueprint
+# reference (runtime: python, plan: free, buildCommand, startCommand, healthCheckPath, envVars),
+# but no deploy has been run from the build sandbox. The Python version is pinned to 3.13 by
+# .python-version (the version the tests ran on); Render's newer default was not tried. Read docs/DEPLOY.md first: on the free tier the disk is ephemeral, so accounts,
+# datasets and share links vanish at every spin-down or redeploy. Fine for "Try sample data".
+services:
+  - type: web
+    name: whymoved
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-prod.txt
+    startCommand: uvicorn whymoved.api:create_app --factory --app-dir src --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: WHYMOVED_DB
+        value: /tmp/whymoved.db
+      - key: WHYMOVED_DATA_DIR
+        value: /tmp/uploads
+      - key: WHYMOVED_GUEST       # one-click "Try it as a guest", deleted after 24 hours
+        value: "true"
+      - key: WHYMOVED_MAX_UPLOAD_MB
+        value: "10"
