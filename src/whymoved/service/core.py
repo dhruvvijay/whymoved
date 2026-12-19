@@ -11,7 +11,7 @@ import shutil
 import threading
 import time
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from whymoved.service import jobs, security
@@ -55,7 +55,7 @@ class ServiceSettings:
 
 
 def _iso(ts: float | None) -> str | None:
-    return None if ts is None else datetime.fromtimestamp(ts, timezone.utc).isoformat(
+        return None if ts is None else datetime.fromtimestamp(ts, UTC).isoformat(
         timespec="seconds")
 
 
